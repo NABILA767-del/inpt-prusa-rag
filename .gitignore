@@ -1,7 +1,7 @@
 # Secrets : jamais dans Git (.env.example reste suivi comme modèle)
 .env
 .env.*
-!.env.example
+.env.example
 .streamlit/secrets.toml
 .env.cloud
 # Environnements, index et caches générés
