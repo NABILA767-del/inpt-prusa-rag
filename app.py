@@ -1,4 +1,10 @@
 """Interface pédagogique. Les algorithmes restent dans rag/ ; ce fichier ne fait que l'affichage."""
+import sys
+from pathlib import Path
+
+# Ajouter la racine du projet au sys.path (nécessaire sur Streamlit Cloud)
+sys.path.append(str(Path(__file__).resolve().parent))
+
 import streamlit as st
 from config import Settings, ROOT
 from rag.store import connect
