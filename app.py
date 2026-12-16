@@ -47,9 +47,9 @@ try:
     retriever, llm = resources(settings)
     n_passages = retriever.store.count()
 except Exception as exc:
-    # Les ValueError sont nos messages de configuration (sans secret) ; les autres restent génériques.
-    detail = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
-    st.error(f"Initialisation impossible : {detail}. Vérifier la configuration et l'index.")
+    import traceback
+    st.error(f"ERREUR COMPLÈTE : {type(exc).__name__}: {exc}")
+    st.code(traceback.format_exc())
     st.stop()
 
 # Historique propre à chaque onglet du navigateur (session), jamais partagé.
