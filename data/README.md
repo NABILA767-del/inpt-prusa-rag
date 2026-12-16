@@ -1,0 +1,1 @@
+Le corpus de S2 est fourni en privé dans `corpus/` (11 fichiers et manifeste). Ne pas publier ces fichiers ni un export de leurs payloads. Le manifeste ne garantit pas les droits de redistribution. Utiliser des données autorisées pour une application publique.

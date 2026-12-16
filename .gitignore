@@ -1,0 +1,22 @@
+# Secrets : jamais dans Git (.env.example reste suivi comme modèle)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.env.cloud
+# Environnements, index et caches générés
+.venv/
+.venv-*/
+.index/
+.cache/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Corpus privé : non redistribuable
+data/corpus/
+
+# Divers
+*.zip
+.idea/
+.vscode/

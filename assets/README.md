@@ -1,0 +1,1 @@
+Logo INPT : `inpt_logo.png` (fichier "Logo inpt.PNG" de Wikimedia Commons, publié par l'INPT, domaine public selon sa page Commons ; version 2006-2007). À remplacer par la version officielle courante si l'intervenant en dispose. `style.css` : styles de l'interface.
