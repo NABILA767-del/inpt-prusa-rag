@@ -43,10 +43,6 @@ except FileNotFoundError:
     pass
 settings = Settings.load()
 import os
-st.write("DEBUG RAG_MODE env:", os.getenv("RAG_MODE"))
-st.write("DEBUG settings.mode:", settings.mode)
-st.write("DEBUG PINECONE_INDEX:", os.getenv("PINECONE_INDEX"))
-st.write("DEBUG GROQ_KEY présent:", bool(os.getenv("GROQ_API_KEY")))
 
 try:
     retriever, llm = resources(settings)
