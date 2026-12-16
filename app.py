@@ -135,3 +135,4 @@ if question:
     st.session_state.history = result["history"]
     st.session_state.turns.append((question, result))
     st.rerun()
+# Test CI - PR de démonstration
