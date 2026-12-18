@@ -1,4 +1,5 @@
-﻿# Relevé séance 4
+﻿
+# Relevé séance 4
 
 Équipe : NABILA IMOUZAZ, ASMAA AANDADI, JIHANE BOUAZZA
 Dépôt : https://github.com/NABILA767-del/inpt-prusa-rag
@@ -34,7 +35,9 @@ Ce que la trace de « bonjour » montre : le message déclenche une reformulatio
 | la fusion aide | e02 | non trouvé / non trouvé / trouvé | hybride combine dense et BM25 et retrouve la preuve |
 | la fusion dégrade | e03 | trouvé / non trouvé / moins bon | la fusion RRF a fait remonter un passage moins pertinent |
 | personne ne trouve | e04 | non trouvé / non trouvé / non trouvé | le passage classé n°1 est un titre seul de 26 caractères |
+
 > **Note :** les scores ci-dessus sont ceux du benchmark cloud (28 questions, E5-large, 480 passages). Le benchmark local de référence (27 questions, E5-small, 465 passages) donne des valeurs différentes. Comparer les tendances, pas les valeurs.
+
 ## Bloc 2 · Corriger le comportement
 
 ### §3 · Routeur
@@ -47,7 +50,8 @@ Coût du routeur relevé dans Langfuse (étape route) : ~290 tokens d'entrée, ~
 
 « bonjour » avec le routeur : durée totale 0,16 s (contre 3,81 s au §1).
 
-L'abstention reste imparfaite : le cas « Et sur une plaque texturée ? » montre qu'elle peut être trop prudente. Le juge LLM est l'outil prévu pour repérer ce type de réponse.
+L'abstention reste imparfaite : le cas « Et sur une plaque texturée ? » montre qu'elle peut être trop prudente (route clarify). Le juge LLM est l'outil prévu pour repérer ce type de réponse.
+
 ### §4 · Citations et abstention
 
 Capture « acétone » : seules les sources citées s'affichent ; badge cité sur les passages utilisés.
@@ -63,12 +67,13 @@ Scores top-1 en mode dense :
 
 Un seuil est-il possible ? Pourquoi : non, les deux plages se chevauchent. Chaque méthode a son échelle (cosinus borné, BM25 non borné, RRF dépend des rangs), donc aucun seuil unique ne se transpose.
 
-L'abstention reste imparfaite sur e08 et e10 : le passage n°1 est un titre seul, le LLM s'abstient alors que la preuve est dans un autre passage.
+L'abstention reste imparfaite sur e08 (la V1 inventait 10 °C au lieu de 80 °C ; la V2 s'abstient) et e10. Le juge LLM signale les réponses à relire.
+
 ## Bloc 3 · Améliorer et juger les réponses
 
 ### §5 · Reranking
 
-Dans l'app (Dense + Reranking) : `retrieve` ~20 ms, `rerank` ~495 ms.
+Dans l'app (Dense + Reranking) : retrieve ~20 ms, rerank ~495 ms.
 
 | Cas | id | rang avant → après | pourquoi |
 |---|---|---|---|
@@ -97,10 +102,19 @@ t07 et e08 reposées dans l'app : non, le LLM n'est pas déterministe.
 
 ## Livraison
 
-- PR : https://github.com/NABILA767-del/inpt-prusa-rag/pull/1
-- CI : verte (37 s)
+- PR : https://github.com/NABILA767-del/inpt-prusa-rag/pull/2
+- CI : verte (41 s)
 - Trace Langfuse venant de l'app déployée : oui
+
+## 8. Points de vigilance
+
+- **Région Langfuse.** L'URL de base est us.cloud.langfuse.com (région US), alors que le cours mentionne la région EU. Le corpus est technique et public, donc sans risque ici ; avec des données sensibles, il faudrait choisir la région EU, masquer les champs ou auto-héberger.
+- **Clés.** La clé secrète Langfuse apparaît partiellement dans la fenêtre de création : elle est masquée dans ce rapport et ne doit figurer ni dans le dépôt ni dans une capture partagée. La clé publique n'est pas sensible.
+- **Mesures non comparables.** Le benchmark cloud (28 questions, E5-large, 480 passages) diffère du benchmark local de référence (27 questions, E5-small, 465 passages) : comparer les tendances, pas les valeurs.
+- **Latence.** La queue de latence de l'hybride (p95 ≈ 2,5 s en cloud) et le surcoût du reranking (0,5 à 0,6 s) pèsent sur l'expérience : à surveiller avec Langfuse.
+- **Fiabilité de l'abstention.** Le cas « Et sur une plaque texturée ? » montre qu'une abstention peut être trop prudente ; le juge LLM est l'outil prévu pour repérer ce type de réponse.
+- **Relevé.** Les relevés §1 à §6 du fichier RELEVES_S04.md sont complétés et commités avec les analyses chiffrées (reranking, verdicts du juge).
 
 ## Conclusion
 
-La V2 améliore le routage, les citations et l'abstention. Elle coûte ~250 ms et ~290 tokens par message pour le routeur, et ~600 ms pour le reranking. Elle casse parfois la fidélité (t07) et l'abstention reste imparfaite sur e08.
+La V2 améliore le routage (bonjour → chitchat), les citations (seules les sources citées s'affichent) et l'abstention. Elle coûte ~250 ms et ~290 tokens par message pour le routeur, et ~495 ms pour le reranking. Elle casse parfois la fidélité (t07) et l'abstention reste imparfaite sur e08 et e10.
