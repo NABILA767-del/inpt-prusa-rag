@@ -34,7 +34,7 @@ Ce que la trace de « bonjour » montre : le message déclenche une reformulatio
 | la fusion aide | e02 | non trouvé / non trouvé / trouvé | hybride combine dense et BM25 et retrouve la preuve |
 | la fusion dégrade | e03 | trouvé / non trouvé / moins bon | la fusion RRF a fait remonter un passage moins pertinent |
 | personne ne trouve | e04 | non trouvé / non trouvé / non trouvé | le passage classé n°1 est un titre seul de 26 caractères |
-
+> **Note :** les scores ci-dessus sont ceux du benchmark cloud (28 questions, E5-large, 480 passages). Le benchmark local de référence (27 questions, E5-small, 465 passages) donne des valeurs différentes. Comparer les tendances, pas les valeurs.
 ## Bloc 2 · Corriger le comportement
 
 ### §3 · Routeur
@@ -47,6 +47,7 @@ Coût du routeur relevé dans Langfuse (étape route) : ~290 tokens d'entrée, ~
 
 « bonjour » avec le routeur : durée totale 0,16 s (contre 3,81 s au §1).
 
+L'abstention reste imparfaite : le cas « Et sur une plaque texturée ? » montre qu'elle peut être trop prudente. Le juge LLM est l'outil prévu pour repérer ce type de réponse.
 ### §4 · Citations et abstention
 
 Capture « acétone » : seules les sources citées s'affichent ; badge cité sur les passages utilisés.
@@ -62,11 +63,12 @@ Scores top-1 en mode dense :
 
 Un seuil est-il possible ? Pourquoi : non, les deux plages se chevauchent. Chaque méthode a son échelle (cosinus borné, BM25 non borné, RRF dépend des rangs), donc aucun seuil unique ne se transpose.
 
+L'abstention reste imparfaite sur e08 et e10 : le passage n°1 est un titre seul, le LLM s'abstient alors que la preuve est dans un autre passage.
 ## Bloc 3 · Améliorer et juger les réponses
 
 ### §5 · Reranking
 
-Dans l'app (Dense + Reranking) : retrieve ~20 ms, rerank ~600 ms.
+Dans l'app (Dense + Reranking) : `retrieve` ~20 ms, `rerank` ~495 ms.
 
 | Cas | id | rang avant → après | pourquoi |
 |---|---|---|---|
