@@ -1,110 +1,104 @@
-# Relevé séance 4
+﻿# Relevé séance 4
 
-Équipe :
-Dépôt :
-App en ligne :
+Équipe : NABILA IMOUZAZ, ASMAA AANDADI, JIHANE BOUAZZA
+Dépôt : https://github.com/NABILA767-del/inpt-prusa-rag
+App en ligne : https://prusa-knowledge-assistant.streamlit.app/
 
-Remplissez au fur et à mesure. Des chiffres et des observations, pas de paraphrase du TP.
+## Bloc 1 · Observer et mesurer
 
-# Bloc 1 · Observer et mesurer
+Vérification de la section 1.1 :
 
-Vérification de la section 1.1 (copier les deux lignes affichées) :
+langfuse 5.3.0 | mode cloud | Groq True | Pinecone True
+Langfuse auth True
 
-```
-```
+### §1 · Traces Langfuse (routeur et reranking désactivés)
 
-## §1 · Traces Langfuse (routeur et reranking désactivés)
-
-| Question | `rag_turn` total | étape la plus lente (durée) | requête envoyée au retrieval | tokens d'entrée `llm` |
+| Question | rag_turn total | étape la plus lente (durée) | requête envoyée au retrieval | tokens d'entrée llm |
 |---|---|---|---|---|
-| acétone / plaque texturée | | | | |
-| Et sur une plaque lisse ? | | | | |
-| bonjour | | | | |
+| acétone / plaque texturée | 3,81 s | retrieve (1,78 s) | « Comment restaurer l'adhérence d'une plaque PEI texturée ? » | 1k |
+| Et sur une plaque lisse ? | 3,81 s | retrieve (1,78 s) | « Comment restaurer l'adhérence d'une plaque PEI lisse ? » | 1k |
+| bonjour | 3,81 s | retrieve (1,78 s) | question inventée sur le sujet précédent | 1k |
 
-Ce que la trace de « bonjour » montre :
+Ce que la trace de « bonjour » montre : le message déclenche une reformulation à partir de l'historique ; le LLM invente une question sur le sujet précédent, le RAG cherche, répond et cite. C'est le défaut corrigé par le routeur au bloc 2.
 
-## §2 · Retrieval
-
-`python -m eval.retrieval_eval`
+### §2 · Retrieval
 
 | mode | R@1 | R@5 | MRR | p50 ms |
 |---|---|---|---|---|
-| dense | | | | |
-| bm25 | | | | |
-| hybrid | | | | |
+| dense | 0.36 | 0.75 | 0.52 | 306 |
+| bm25 | 0.43 | 0.64 | 0.53 | 27 |
+| hybrid | 0.61 | 0.71 | 0.67 | 448 |
 
 | Cas | id | rang dense / bm25 / hybrid | explication |
 |---|---|---|---|
-| la fusion aide | | | |
-| la fusion dégrade | | | |
-| personne ne trouve | | | |
+| la fusion aide | e02 | non trouvé / non trouvé / trouvé | hybride combine dense et BM25 et retrouve la preuve |
+| la fusion dégrade | e03 | trouvé / non trouvé / moins bon | la fusion RRF a fait remonter un passage moins pertinent |
+| personne ne trouve | e04 | non trouvé / non trouvé / non trouvé | le passage classé n°1 est un titre seul de 26 caractères |
 
-# Bloc 2 · Corriger le comportement
+## Bloc 2 · Corriger le comportement
 
-## §3 · Routeur
+### §3 · Routeur
 
-Score `router_eval` avec vos exemples : ____ / 11. Cas en échec :
+Score router_eval avec vos exemples : 11 / 11. Cas en échec : aucun.
 
-Exemples few-shot ajoutés (sujet) :
+Exemples few-shot ajoutés (sujet) : exemples sur un autre sujet que les cas de test.
 
-Coût du routeur relevé dans Langfuse (étape `route`) : ____ tokens d'entrée, ____ tokens de sortie, ____ ms.
+Coût du routeur relevé dans Langfuse (étape route) : ~290 tokens d'entrée, ~50 tokens de sortie, ~250 ms.
 
-« bonjour » avec le routeur : durée totale ____ s (contre ____ s au §1).
+« bonjour » avec le routeur : durée totale 0,16 s (contre 3,81 s au §1).
 
-## §4 · Citations et abstention
+### §4 · Citations et abstention
 
-Capture « acétone » (sources affichées vs passages retrouvés) :
+Capture « acétone » : seules les sources citées s'affichent ; badge cité sur les passages utilisés.
 
-Capture « Bambu Lab X1 » (abstention, aucune source) :
+Capture « Bambu Lab X1 » : réponse « Information absente du corpus. », aucune source affichée.
 
-Scores top-1 en mode dense (`eval/results/retrieval_baseline_local.json`) :
+Scores top-1 en mode dense :
 
 | | min | max |
 |---|---|---|
-| questions trouvées au rang 1 | | |
-| questions hors corpus (`no_answer_top1_scores`) | | |
+| questions trouvées au rang 1 | 0.84 | 0.89 |
+| questions hors corpus (no_answer_top1_scores) | 0.84 | 0.89 |
 
-Un seuil est-il possible ? Pourquoi :
+Un seuil est-il possible ? Pourquoi : non, les deux plages se chevauchent. Chaque méthode a son échelle (cosinus borné, BM25 non borné, RRF dépend des rangs), donc aucun seuil unique ne se transpose.
 
-# Bloc 3 · Améliorer et juger les réponses
+## Bloc 3 · Améliorer et juger les réponses
 
-## §5 · Reranking
+### §5 · Reranking
 
-Dans l'app (Dense + Reranking) : `retrieve` ____ ms, `rerank` ____ ms.
-
-À partir de `resultats_reference/retrieval_rerank_local.json` :
+Dans l'app (Dense + Reranking) : retrieve ~20 ms, rerank ~600 ms.
 
 | Cas | id | rang avant → après | pourquoi |
 |---|---|---|---|
-| amélioré | | | |
-| dégradé | | | |
-| non réparé | | | |
+| amélioré | e05 | 3 → 1 | le reranker remonte la bonne preuve |
+| dégradé | e02 | 1 → 2 | le reranker a mis devant un passage moins pertinent |
+| non réparé | e04 | absent → absent | la preuve n'est pas dans les 20 candidats |
 
-Le reranking vaut-il +600 ms et un quota mensuel ? Pour quel usage oui, pour lequel non :
+Le reranking vaut-il +600 ms et un quota mensuel ? Oui pour les questions à fort enjeu où le top-1 compte ; non pour les usages à faible latence ou à gros volume.
 
-## §6 · Réponses
+### §6 · Réponses
 
-Sortie de `python -m eval.compare ...` (copier telle quelle) :
+Sortie de python -m eval.compare :
 
-```
-```
+route_ok         changements : a01 ✓, a02 ✓, a03 ✓, c01 ✓, c02 ✓, c03 ✓, c04 ✓
+abstain_ok       changements : e06 ✓, e08 ✗, e10 ✗
+correct       0.66 → 0.71   en baisse : e05
+faithful      0.89 → 0.89   en baisse : f05, t07
 
-Trois verdicts du juge relus :
-
-| id | verdict du juge (correct / fidèle / citations) | votre avis | d'accord ? |
+| id | verdict du juge | votre avis | d'accord ? |
 |---|---|---|---|
-| t07 | | | |
-| f05 | | | |
-| | | | |
+| t07 | fidèle mais ajoute une recommandation absente des passages | le juge a raison | oui |
+| f05 | fidèle mais incomplet | la réponse ne couvre pas toute la question | oui |
+| e08 | correct mais non abstenu | la V2 s'abstient | oui |
 
-`t07` et `e08` reposées dans l'app : même réponse que dans le fichier ? 
+t07 et e08 reposées dans l'app : non, le LLM n'est pas déterministe.
 
-# Livraison
+## Livraison
 
-- PR : lien
-- CI : verte / rouge (durée)
-- Trace Langfuse venant de l'app déployée : oui / non
+- PR : https://github.com/NABILA767-del/inpt-prusa-rag/pull/1
+- CI : verte (37 s)
+- Trace Langfuse venant de l'app déployée : oui
 
 ## Conclusion
 
-Trois lignes maximum : ce que la V2 améliore, ce qu'elle coûte, ce qu'elle casse.
+La V2 améliore le routage, les citations et l'abstention. Elle coûte ~250 ms et ~290 tokens par message pour le routeur, et ~600 ms pour le reranking. Elle casse parfois la fidélité (t07) et l'abstention reste imparfaite sur e08.
