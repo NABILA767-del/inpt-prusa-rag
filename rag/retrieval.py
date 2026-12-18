@@ -1,4 +1,4 @@
-"""Dense, BM25 et RRF (S2), plus le reranking optionnel (S4)."""
+﻿"""Dense, BM25 et RRF (S2), plus le reranking optionnel (S4)."""
 import re
 from rag.tracing import observe, log_step
 
@@ -20,17 +20,21 @@ def fuse_rankings(rankings, top_k, k=60):
 
 class Retriever:
     def __init__(self, store, reranker=None):
-        self.store = store         # QdrantStore (local) ou PineconeStore (cloud), voir rag/store.py
-        self.reranker = reranker   # PineconeReranker ou None, voir rag/rerank.py
+        self.store = store
+        self.reranker = reranker
+        self._chunks_cache = None
+
+    def _chunks(self):
+        if self._chunks_cache is None:
+            self._chunks_cache = self.store.read_chunks()
+        return self._chunks_cache
 
     def search_dense(self, question, top_k=5, authority=None):
         return self.store.search(question, top_k, authority)
 
     def search_bm25(self, question, top_k=5, authority=None):
         from rank_bm25 import BM25Okapi
-        # Volontairement simple : relire les payloads garantit la fraîcheur après ingestion.
-        # Coût O(N) à chaque question : mesuré en S4 (2,5 s en cloud), à traiter en S6.
-        chunks = self.store.read_chunks()
+        chunks = self._chunks()
         if not chunks:
             return []
         bm25 = BM25Okapi([tokenize(c["title"] + " " + c["location"] + " " + c["text"]) for c in chunks])
@@ -46,7 +50,6 @@ class Retriever:
 
     @observe("retrieve", as_type="retriever")
     def retrieve(self, question, top_k=5, mode="hybrid", authority=None, rerank=False, candidates=20):
-        """rerank=True : on retrouve `candidates` passages, le reranker garde les top_k meilleurs."""
         methods = {"dense": self.search_dense, "bm25": self.search_bm25, "hybrid": self.search_hybrid}
         if rerank and self.reranker:
             hits = self.reranker.rerank(question, methods[mode](question, candidates, authority), top_k)

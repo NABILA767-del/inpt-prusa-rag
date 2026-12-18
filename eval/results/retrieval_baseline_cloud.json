@@ -1,0 +1,999 @@
+{
+ "date": "2026-12-18T21:18:36",
+ "index": "cloud/prusa-v1",
+ "label": "baseline",
+ "split": "all",
+ "skipped": [],
+ "modes": {
+  "bm25": {
+   "summary": {
+    "recall@1": 0.429,
+    "recall@3": 0.607,
+    "recall@5": 0.643,
+    "recall@10": 0.714,
+    "mrr": 0.533,
+    "latency_p50_ms": 27,
+    "latency_p95_ms": 30
+   },
+   "items": [
+    {
+     "id": "t01",
+     "category": "technical",
+     "ms": 27,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 18.3619064703884,
+     "top3": [
+      "first_layer | sec.6: Acétone | partie 1/1",
+      "calibration | sec.6: Bien réglée | partie 1/1",
+      "first_layer | sec.7: Colle | partie 2/2"
+     ]
+    },
+    {
+     "id": "t02",
+     "category": "technical",
+     "ms": 27,
+     "rank": 6,
+     "rr": 0.16666666666666666,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 1.0,
+     "top1_score": 21.545913348148847,
+     "top3": [
+      "first_layer | sec.8: Resurfaçage | partie 2/2",
+      "calibration | sec.2: Calibration de la première couche (i3) | partie 3/4",
+      "handbook_mk3s_fr | p.15 | partie 2/2"
+     ]
+    },
+    {
+     "id": "t03",
+     "category": "technical",
+     "ms": 29,
+     "rank": 3,
+     "rr": 0.3333333333333333,
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 16.62534660537043,
+     "top3": [
+      "thermal | sec.3: Comment cela fonctionne | partie 1/2",
+      "thermal | sec.10: Désactivation de la protection par modèle thermique | partie 1/1",
+      "thermal | sec.4: Calibration | partie 1/1"
+     ]
+    },
+    {
+     "id": "t04",
+     "category": "technical",
+     "ms": 26,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 16.180434906140825,
+     "top3": [
+      "handbook_mk3s_fr | p.58 | partie 3/3",
+      "handbook_mk3s_fr | p.67 | partie 1/2",
+      "handbook_mk3s_fr | p.66 | partie 1/2"
+     ]
+    },
+    {
+     "id": "t05",
+     "category": "technical",
+     "ms": 30,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 26.28164748963983,
+     "top3": [
+      "handbook_mk3s_fr | p.32 | partie 1/4",
+      "handbook_mk3s_fr | p.39 | partie 1/4",
+      "handbook_mk3s_fr | p.4 | partie 2/3"
+     ]
+    },
+    {
+     "id": "t06",
+     "category": "technical",
+     "ms": 25,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 15.669966355234926,
+     "top3": [
+      "first_layer | sec.5: Du liquide vaisselle et de l'eau | partie 1/1",
+      "first_layer | sec.16: Plaque correctement positionnée | partie 1/1",
+      "handbook_mk3s_fr | p.14 | partie 3/3"
+     ]
+    },
+    {
+     "id": "t07",
+     "category": "technical",
+     "ms": 27,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 16.74297015738207,
+     "top3": [
+      "calibration | sec.9: Quand exécuter la Calibration de la première couche | partie 1/1",
+      "calibration | sec.10: Autres problèmes | partie 1/1",
+      "handbook_mk3s_fr | p.27 | partie 2/3"
+     ]
+    },
+    {
+     "id": "t08",
+     "category": "technical",
+     "ms": 27,
+     "rank": 2,
+     "rr": 0.5,
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 17.643426188920117,
+     "top3": [
+      "handbook_mk3s_fr | p.45 | partie 2/4",
+      "temp | sec.2: Calibration en température | partie 1/4",
+      "handbook_mk3s_fr | p.45 | partie 1/4"
+     ]
+    },
+    {
+     "id": "t09",
+     "category": "technical",
+     "ms": 28,
+     "rank": 2,
+     "rr": 0.5,
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 13.809655373685032,
+     "top3": [
+      "thermal | sec.6: Une inspection visuelle | partie 2/3",
+      "thermal | sec.4: Calibration | partie 1/1",
+      "first_layer | sec.10: La buse est trop proche/éloignée de la plaque (MK2/S, MK2.5/S, MK3/S/+ | partie 2/2"
+     ]
+    },
+    {
+     "id": "t10",
+     "category": "technical",
+     "ms": 27,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 21.66165891211771,
+     "top3": [
+      "handbook_mk3s_fr | p.13 | partie 1/1",
+      "handbook_mk3s_fr | p.4 | partie 1/3",
+      "handbook_mk3s_fr | p.43 | partie 1/1"
+     ]
+    },
+    {
+     "id": "e01",
+     "category": "exact_ref",
+     "ms": 26,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 23.287041910186126,
+     "top3": [
+      "thermal | sec.10: Désactivation de la protection par modèle thermique | partie 1/1",
+      "thermal | sec.2: Calibration du modèle thermique | partie 1/1",
+      "thermal | sec.3: Comment cela fonctionne | partie 1/2"
+     ]
+    },
+    {
+     "id": "e02",
+     "category": "exact_ref",
+     "ms": 28,
+     "rank": 2,
+     "rr": 0.5,
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 10.453938538339624,
+     "top3": [
+      "issue5201 | sec.4: Did the issue persist even in safe mode? | partie 1/1",
+      "issue5201 | sec.6: Version of OctoPrint | partie 1/1",
+      "handbook_mk3s_fr | p.7 | partie 4/4"
+     ]
+    },
+    {
+     "id": "e03",
+     "category": "exact_ref",
+     "ms": 28,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 14.279150139472911,
+     "top3": [
+      "issue5201 | sec.14: Commentaire 2 (2025-10-13) | partie 2/2",
+      "issue5201 | sec.11: Additional information & file uploads | partie 5/6",
+      "handbook_mk3s_fr | p.43 | partie 1/1"
+     ]
+    },
+    {
+     "id": "e04",
+     "category": "exact_ref",
+     "ms": 31,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 9.363812438878394,
+     "top3": [
+      "handbook_mk3s_fr | p.40 | partie 1/2",
+      "handbook_mk3s_fr | p.2 | partie 2/3",
+      "handbook_mk3s_fr | p.75 | partie 2/3"
+     ]
+    },
+    {
+     "id": "e05",
+     "category": "exact_ref",
+     "ms": 29,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 11.601965213096843,
+     "top3": [
+      "issue5189 | sec.15: Commentaire 3 (2025-09-09) | partie 1/2",
+      "issue5189 | sec.3: The problem | partie 5/6",
+      "issue5189 | sec.15: Commentaire 3 (2025-09-09) | partie 2/2"
+     ]
+    },
+    {
+     "id": "e06",
+     "category": "exact_ref",
+     "ms": 27,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 12.625959193204446,
+     "top3": [
+      "issue5189 | sec.9: Printer model & used firmware incl. version | partie 1/1",
+      "handbook_mk3s_fr | p.75 | partie 3/3",
+      "handbook_mk3s_fr | p.76 | partie 1/2"
+     ]
+    },
+    {
+     "id": "e07",
+     "category": "exact_ref",
+     "ms": 27,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 16.06777134710827,
+     "top3": [
+      "issue5201_log | 2025-10-13 07:23 | L90-L138 | partie 1/7",
+      "issue5189_serial_log | 2025-09-08 10:41 | L1-L254 | partie 1/32",
+      "issue5201_log | 2025-10-13 07:23 | L8-L88 | partie 14/18"
+     ]
+    },
+    {
+     "id": "e08",
+     "category": "exact_ref",
+     "ms": 28,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 11.98308780187352,
+     "top3": [
+      "handbook_mk3s_fr | p.39 | partie 3/4",
+      "first_layer | sec.19: Conditions de buse (CORE One, MK4/S, MK3.9/S) | partie 1/1",
+      "temp | sec.2: Calibration en température | partie 2/4"
+     ]
+    },
+    {
+     "id": "e09",
+     "category": "exact_ref",
+     "ms": 27,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 14.743091152790772,
+     "top3": [
+      "prusa_firmware_releases | sec.37: Summary | partie 1/1",
+      "issue4825 | sec.4: MMU model | partie 1/1",
+      "issue4825 | sec.4: MMU model | partie 1/1"
+     ]
+    },
+    {
+     "id": "e10",
+     "category": "exact_ref",
+     "ms": 30,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 18.975809973583143,
+     "top3": [
+      "issue4825 | sec.1: Prusa-Firmware #4825 — Échec installation firmware 3.14.1 MK3S+ (rappo | partie 1/1",
+      "issue4825 | sec.1: Prusa-Firmware #4825 — Échec installation firmware 3.14.1 MK3S+ (rappo | partie 1/1",
+      "issue4825 | sec.5: Firmware versions | partie 1/1"
+     ]
+    },
+    {
+     "id": "e11",
+     "category": "exact_ref",
+     "ms": 25,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 42.64709338457292,
+     "top3": [
+      "tp_atelier | sec.1: Note pédagogique fictive | partie 1/1",
+      "thermal | sec.7: Réglage PID suivi d'une autre calibration du modèle de température | partie 1/1",
+      "calibration | sec.9: Quand exécuter la Calibration de la première couche | partie 1/1"
+     ]
+    },
+    {
+     "id": "a01",
+     "category": "ambiguous",
+     "ms": 27,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 7.224259080564609,
+     "top3": [
+      "handbook_mk3s_fr | p.22 | partie 2/4",
+      "handbook_mk3s_fr | p.22 | partie 3/4",
+      "thermal | sec.4: Calibration | partie 1/1"
+     ]
+    },
+    {
+     "id": "f01",
+     "category": "followup",
+     "ms": 29,
+     "rank": 2,
+     "rr": 0.5,
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 10.453938538339624,
+     "top3": [
+      "issue5201 | sec.4: Did the issue persist even in safe mode? | partie 1/1",
+      "issue5201 | sec.6: Version of OctoPrint | partie 1/1",
+      "handbook_mk3s_fr | p.7 | partie 4/4"
+     ]
+    },
+    {
+     "id": "f02",
+     "category": "followup",
+     "ms": 27,
+     "rank": 4,
+     "rr": 0.25,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 17.93839128711109,
+     "top3": [
+      "first_layer | sec.8: Resurfaçage | partie 2/2",
+      "calibration | sec.7: Plaque texturée | partie 1/1",
+      "first_layer | sec.8: Resurfaçage | partie 1/2"
+     ]
+    },
+    {
+     "id": "f03",
+     "category": "followup",
+     "ms": 30,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 23.287041910186126,
+     "top3": [
+      "thermal | sec.10: Désactivation de la protection par modèle thermique | partie 1/1",
+      "thermal | sec.2: Calibration du modèle thermique | partie 1/1",
+      "thermal | sec.3: Comment cela fonctionne | partie 1/2"
+     ]
+    },
+    {
+     "id": "f04",
+     "category": "followup",
+     "ms": 30,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 10.694246708886283,
+     "top3": [
+      "issue5189 | sec.2: Description du problème | partie 1/1",
+      "issue5189 | sec.4: Did the issue persist even in safe mode? | partie 1/1",
+      "issue5201 | sec.4: Did the issue persist even in safe mode? | partie 1/1"
+     ]
+    },
+    {
+     "id": "f05",
+     "category": "followup",
+     "ms": 30,
+     "rank": 6,
+     "rr": 0.16666666666666666,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 1.0,
+     "top1_score": 24.76455104518855,
+     "top3": [
+      "issue5201 | sec.14: Commentaire 2 (2025-10-13) | partie 2/2",
+      "handbook_mk3s_fr | p.43 | partie 1/1",
+      "issue5201 | sec.11: Additional information & file uploads | partie 5/6"
+     ]
+    },
+    {
+     "id": "c05",
+     "category": "chitchat",
+     "ms": 27,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 8.173277576172708,
+     "top3": [
+      "first_layer | sec.6: Acétone | partie 1/1",
+      "handbook_mk3s_fr | p.60 | partie 3/3",
+      "calibration | sec.2: Calibration de la première couche (i3) | partie 4/4"
+     ]
+    }
+   ],
+   "no_answer_top1_scores": {
+    "o01": 8.713306569257957,
+    "o02": 7.703468378146112,
+    "o03": 7.69766629820934,
+    "o04": 9.706288575573236
+   }
+  },
+  "hybrid": {
+   "summary": {
+    "recall@1": 0.607,
+    "recall@3": 0.714,
+    "recall@5": 0.714,
+    "recall@10": 0.821,
+    "mrr": 0.672,
+    "latency_p50_ms": 448,
+    "latency_p95_ms": 2467
+   },
+   "items": [
+    {
+     "id": "t01",
+     "category": "technical",
+     "ms": 3231,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.032266458495966696,
+     "top3": [
+      "first_layer | sec.6: Acétone | partie 1/1",
+      "first_layer | sec.7: Colle | partie 2/2",
+      "first_layer | sec.8: Resurfaçage | partie 1/2"
+     ]
+    },
+    {
+     "id": "t02",
+     "category": "technical",
+     "ms": 2595,
+     "rank": 2,
+     "rr": 0.5,
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03278688524590164,
+     "top3": [
+      "first_layer | sec.8: Resurfaçage | partie 2/2",
+      "first_layer | sec.6: Acétone | partie 1/1",
+      "handbook_mk3s_fr | p.17 | partie 2/3"
+     ]
+    },
+    {
+     "id": "t03",
+     "category": "technical",
+     "ms": 2467,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.032266458495966696,
+     "top3": [
+      "thermal | sec.4: Calibration | partie 1/1",
+      "thermal | sec.3: Comment cela fonctionne | partie 1/2",
+      "thermal | sec.7: Réglage PID suivi d'une autre calibration du modèle de température | partie 1/1"
+     ]
+    },
+    {
+     "id": "t04",
+     "category": "technical",
+     "ms": 1068,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03278688524590164,
+     "top3": [
+      "handbook_mk3s_fr | p.58 | partie 3/3",
+      "handbook_mk3s_fr | p.67 | partie 1/2",
+      "handbook_mk3s_fr | p.65 | partie 2/2"
+     ]
+    },
+    {
+     "id": "t05",
+     "category": "technical",
+     "ms": 553,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03278688524590164,
+     "top3": [
+      "handbook_mk3s_fr | p.32 | partie 1/4",
+      "handbook_mk3s_fr | p.39 | partie 1/4",
+      "issue5189 | sec.13: Commentaire 1 (2025-09-08) | partie 1/2"
+     ]
+    },
+    {
+     "id": "t06",
+     "category": "technical",
+     "ms": 578,
+     "rank": 9,
+     "rr": 0.1111111111111111,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03200204813108039,
+     "top3": [
+      "first_layer | sec.16: Plaque correctement positionnée | partie 1/1",
+      "first_layer | sec.3: Comment préparer votre surface d'impression | partie 1/1",
+      "handbook_mk3s_fr | p.14 | partie 3/3"
+     ]
+    },
+    {
+     "id": "t07",
+     "category": "technical",
+     "ms": 458,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03278688524590164,
+     "top3": [
+      "calibration | sec.9: Quand exécuter la Calibration de la première couche | partie 1/1",
+      "calibration | sec.2: Calibration de la première couche (i3) | partie 1/4",
+      "first_layer | sec.10: La buse est trop proche/éloignée de la plaque (MK2/S, MK2.5/S, MK3/S/+ | partie 1/2"
+     ]
+    },
+    {
+     "id": "t08",
+     "category": "technical",
+     "ms": 441,
+     "rank": 2,
+     "rr": 0.5,
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03278688524590164,
+     "top3": [
+      "handbook_mk3s_fr | p.45 | partie 2/4",
+      "temp | sec.2: Calibration en température | partie 1/4",
+      "handbook_mk3s_fr | p.45 | partie 1/4"
+     ]
+    },
+    {
+     "id": "t09",
+     "category": "technical",
+     "ms": 415,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.031754032258064516,
+     "top3": [
+      "thermal | sec.4: Calibration | partie 1/1",
+      "handbook_mk3s_fr | p.81 | partie 3/4",
+      "thermal | sec.6: Une inspection visuelle | partie 2/3"
+     ]
+    },
+    {
+     "id": "t10",
+     "category": "technical",
+     "ms": 691,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03278688524590164,
+     "top3": [
+      "handbook_mk3s_fr | p.13 | partie 1/1",
+      "handbook_mk3s_fr | p.24 | partie 3/3",
+      "handbook_mk3s_fr | p.4 | partie 1/3"
+     ]
+    },
+    {
+     "id": "e01",
+     "category": "exact_ref",
+     "ms": 449,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03278688524590164,
+     "top3": [
+      "thermal | sec.10: Désactivation de la protection par modèle thermique | partie 1/1",
+      "thermal | sec.2: Calibration du modèle thermique | partie 1/1",
+      "thermal | sec.3: Comment cela fonctionne | partie 1/2"
+     ]
+    },
+    {
+     "id": "e02",
+     "category": "exact_ref",
+     "ms": 873,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03225806451612903,
+     "top3": [
+      "issue5201 | sec.6: Version of OctoPrint | partie 1/1",
+      "issue5201 | sec.13: Commentaire 1 (2025-10-13) | partie 1/1",
+      "issue5201 | sec.9: Printer model & used firmware incl. version | partie 1/1"
+     ]
+    },
+    {
+     "id": "e03",
+     "category": "exact_ref",
+     "ms": 955,
+     "rank": 10,
+     "rr": 0.1,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 1.0,
+     "top1_score": 0.031099324975891997,
+     "top3": [
+      "issue5201 | sec.14: Commentaire 2 (2025-10-13) | partie 2/2",
+      "issue5201 | sec.13: Commentaire 1 (2025-10-13) | partie 1/1",
+      "issue5201 | sec.17: Commentaire 5 (2025-10-13) | partie 1/2"
+     ]
+    },
+    {
+     "id": "e04",
+     "category": "exact_ref",
+     "ms": 488,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 0.03149801587301587,
+     "top3": [
+      "issue5189 | sec.2: Description du problème | partie 1/1",
+      "issue4825 | sec.2: Description du problème | partie 1/1",
+      "issue5201 | sec.2: Description du problème | partie 1/1"
+     ]
+    },
+    {
+     "id": "e05",
+     "category": "exact_ref",
+     "ms": 447,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03252247488101534,
+     "top3": [
+      "issue5189 | sec.15: Commentaire 3 (2025-09-09) | partie 1/2",
+      "issue5189 | sec.13: Commentaire 1 (2025-09-08) | partie 2/2",
+      "issue5189 | sec.1: OctoPrint #5189 — Timeouts de communication répétés (rapport communaut | partie 1/1"
+     ]
+    },
+    {
+     "id": "e06",
+     "category": "exact_ref",
+     "ms": 390,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 0.028371628371628373,
+     "top3": [
+      "issue5189 | sec.1: OctoPrint #5189 — Timeouts de communication répétés (rapport communaut | partie 1/1",
+      "handbook_mk3s_fr | p.82 | partie 4/4",
+      "handbook_mk3s_fr | p.40 | partie 2/2"
+     ]
+    },
+    {
+     "id": "e07",
+     "category": "exact_ref",
+     "ms": 558,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.02976190476190476,
+     "top3": [
+      "issue5201_log | 2025-10-13 07:23 | L8-L88 | partie 14/18",
+      "issue5189 | sec.13: Commentaire 1 (2025-09-08) | partie 1/2",
+      "issue5201_log | 2025-10-13 07:23 | L8-L88 | partie 13/18"
+     ]
+    },
+    {
+     "id": "e08",
+     "category": "exact_ref",
+     "ms": 350,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 0.02946912242686891,
+     "top3": [
+      "issue4825 | sec.5: Firmware versions | partie 1/1",
+      "issue4825 | sec.1: Prusa-Firmware #4825 — Échec installation firmware 3.14.1 MK3S+ (rappo | partie 1/1",
+      "issue4825 | sec.1: Prusa-Firmware #4825 — Échec installation firmware 3.14.1 MK3S+ (rappo | partie 1/1"
+     ]
+    },
+    {
+     "id": "e09",
+     "category": "exact_ref",
+     "ms": 345,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03278688524590164,
+     "top3": [
+      "prusa_firmware_releases | sec.37: Summary | partie 1/1",
+      "prusa_firmware_releases | sec.3: Summary | partie 2/2",
+      "issue5189 | sec.9: Printer model & used firmware incl. version | partie 1/1"
+     ]
+    },
+    {
+     "id": "e10",
+     "category": "exact_ref",
+     "ms": 339,
+     "rank": 9,
+     "rr": 0.1111111111111111,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03252247488101534,
+     "top3": [
+      "issue4825 | sec.1: Prusa-Firmware #4825 — Échec installation firmware 3.14.1 MK3S+ (rappo | partie 1/1",
+      "issue4825 | sec.1: Prusa-Firmware #4825 — Échec installation firmware 3.14.1 MK3S+ (rappo | partie 1/1",
+      "issue4825 | sec.5: Firmware versions | partie 1/1"
+     ]
+    },
+    {
+     "id": "e11",
+     "category": "exact_ref",
+     "ms": 406,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03278688524590164,
+     "top3": [
+      "tp_atelier | sec.1: Note pédagogique fictive | partie 1/1",
+      "issue4825 | sec.14: Commentaire 2 (2025-01-21) | partie 1/1",
+      "thermal | sec.7: Réglage PID suivi d'une autre calibration du modèle de température | partie 1/1"
+     ]
+    },
+    {
+     "id": "a01",
+     "category": "ambiguous",
+     "ms": 372,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 0.01639344262295082,
+     "top3": [
+      "issue4825 | sec.14: Commentaire 2 (2025-01-21) | partie 1/1",
+      "handbook_mk3s_fr | p.22 | partie 2/4",
+      "issue4825 | sec.14: Commentaire 2 (2025-01-21) | partie 1/1"
+     ]
+    },
+    {
+     "id": "f01",
+     "category": "followup",
+     "ms": 385,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03225806451612903,
+     "top3": [
+      "issue5201 | sec.6: Version of OctoPrint | partie 1/1",
+      "issue5201 | sec.13: Commentaire 1 (2025-10-13) | partie 1/1",
+      "issue5201 | sec.9: Printer model & used firmware incl. version | partie 1/1"
+     ]
+    },
+    {
+     "id": "f02",
+     "category": "followup",
+     "ms": 402,
+     "rank": 2,
+     "rr": 0.5,
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03278688524590164,
+     "top3": [
+      "first_layer | sec.8: Resurfaçage | partie 2/2",
+      "first_layer | sec.6: Acétone | partie 1/1",
+      "calibration | sec.7: Plaque texturée | partie 1/1"
+     ]
+    },
+    {
+     "id": "f03",
+     "category": "followup",
+     "ms": 383,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.03278688524590164,
+     "top3": [
+      "thermal | sec.10: Désactivation de la protection par modèle thermique | partie 1/1",
+      "thermal | sec.2: Calibration du modèle thermique | partie 1/1",
+      "thermal | sec.3: Comment cela fonctionne | partie 1/2"
+     ]
+    },
+    {
+     "id": "f04",
+     "category": "followup",
+     "ms": 345,
+     "rank": null,
+     "rr": 0.0,
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 0.0,
+     "recall@10": 0.0,
+     "top1_score": 0.03177805800756621,
+     "top3": [
+      "issue5189 | sec.1: OctoPrint #5189 — Timeouts de communication répétés (rapport communaut | partie 1/1",
+      "issue5201 | sec.2: Description du problème | partie 1/1",
+      "issue5189 | sec.2: Description du problème | partie 1/1"
+     ]
+    },
+    {
+     "id": "f05",
+     "category": "followup",
+     "ms": 458,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.031544957774465976,
+     "top3": [
+      "issue5201 | sec.16: Commentaire 4 (2025-10-13) | partie 1/1",
+      "handbook_mk3s_fr | p.43 | partie 1/1",
+      "issue5201 | sec.14: Commentaire 2 (2025-10-13) | partie 2/2"
+     ]
+    },
+    {
+     "id": "c05",
+     "category": "chitchat",
+     "ms": 350,
+     "rank": 1,
+     "rr": 1.0,
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "top1_score": 0.032266458495966696,
+     "top3": [
+      "first_layer | sec.6: Acétone | partie 1/1",
+      "first_layer | sec.8: Resurfaçage | partie 2/2",
+      "handbook_mk3s_fr | p.18 | partie 4/4"
+     ]
+    }
+   ],
+   "no_answer_top1_scores": {
+    "o01": 0.032266458495966696,
+    "o02": 0.031054405392392875,
+    "o03": 0.031099324975891997,
+    "o04": 0.027799227799227798
+   }
+  }
+ }
+}
