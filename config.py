@@ -14,6 +14,7 @@ class Settings:
     pinecone_key: str = ""
     groq_key: str = ""
     model: str = "openai/gpt-oss-20b"
+    router_model: str = "qwen/qwen3.8-27b"   # autre modèle = autre quota Groq gratuit
     local_path: Path = ROOT / ".index"
     corpus: Path = ROOT / "data" / "corpus"
 
@@ -31,4 +32,5 @@ class Settings:
                    collection=os.getenv("PINECONE_INDEX", "prusa-v1") if mode == "cloud" else "prusa_v1_local",
                    pinecone_key=os.getenv("PINECONE_API_KEY", ""),
                    groq_key=os.getenv("GROQ_API_KEY", ""),
-                   model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"))
+                   model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+                   router_model=os.getenv("ROUTER_MODEL", "qwen/qwen3.8-27b"))

@@ -30,7 +30,7 @@ class FakeLLM:
         return "réponse [1]", {"input_tokens": 5}
 
 class FakeRetriever:
-    def retrieve(self, *args):
+    def retrieve(self, *args, **kwargs):
         return [{"doc_id":"x", "location":"p.2", "authority":"manufacturer", "text":"preuve"}]
 
 
@@ -49,7 +49,7 @@ import hashlib
 from qdrant_client import QdrantClient
 from rag.retrieval import Retriever
 from rag.store import QdrantStore
-from rag.generation import rag_answer
+from rag.generation import rag_answer, ABSTAIN
 from config import DIM
 
 
@@ -105,7 +105,7 @@ def test_unknown_mode_fails_and_empty_hits_abstain():
     except KeyError:
         pass
     answer, usage = rag_answer("q", [], FakeLLM())
-    assert "ne dispose pas" in answer and usage == {}
+    assert answer == ABSTAIN and usage == {}
 
 
 def test_llm_error_is_propagated_and_history_untouched():
